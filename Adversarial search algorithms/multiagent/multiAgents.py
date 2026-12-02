@@ -279,8 +279,9 @@ def betterEvaluationFunction(currentGameState: GameState):
     Your extreme ghost-hunting, pellet-nabbing, food-gobbling, unstoppable
     evaluation function (question 5).
 
-    DESCRIPTION: Game score plus the reciprocal of the distance to the closest
-        food, so Pacman keeps heading towards food.
+    DESCRIPTION: Game score, plus the reciprocal of the distance to the closest
+        food, minus a penalty per remaining capsule and for dangerous ghosts
+        within one step, plus a bonus for reachable scared ghosts.
     """
     "*** YOUR CODE HERE ***"
     pos = currentGameState.getPacmanPosition()
