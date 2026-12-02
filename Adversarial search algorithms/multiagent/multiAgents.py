@@ -280,10 +280,20 @@ def betterEvaluationFunction(currentGameState: GameState):
     Your extreme ghost-hunting, pellet-nabbing, food-gobbling, unstoppable
     evaluation function (question 5).
 
-    DESCRIPTION: <write something here so we know what you did>
+    DESCRIPTION: Game score plus the reciprocal of the distance to the closest
+        food, so Pacman keeps heading towards food.
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    pos = currentGameState.getPacmanPosition()
+    food = currentGameState.getFood()
+    ghostStates = currentGameState.getGhostStates()
+    capsules = currentGameState.getCapsules()
+
+    foodList = food.asList()
+    if not foodList:
+        return currentGameState.getScore()
+
+    return currentGameState.getScore() + 1 / min(manhattanDistance(pos, f) for f in foodList)
 
 # Abbreviation
 better = betterEvaluationFunction
