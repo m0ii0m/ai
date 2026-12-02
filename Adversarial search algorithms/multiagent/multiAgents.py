@@ -247,6 +247,22 @@ class ExpectimaxAgent(MultiAgentSearchAgent):
         "*** YOUR CODE HERE ***"
         util.raiseNotDefined()
 
+    def expectimax(self, state, agentIndex, depth):
+        if state.isWin() or state.isLose() or depth >= self.depth:
+            return self.evaluationFunction(state)
+
+        nextAgent = (agentIndex + 1) % state.getNumAgents()
+        nextDepth = depth + 1 if nextAgent == 0 else depth
+
+        actions = state.getLegalActions(agentIndex)
+        if not actions:
+            return self.evaluationFunction(state)
+
+        if agentIndex == 0:
+            return max(self.expectimax(state.generateSuccessor(agentIndex, a), nextAgent, nextDepth) for a in actions)
+        else:
+            return sum(self.expectimax(state.generateSuccessor(agentIndex, a), nextAgent, nextDepth) for a in actions) /  len(actions)
+
 def betterEvaluationFunction(currentGameState: GameState):
     """
     Your extreme ghost-hunting, pellet-nabbing, food-gobbling, unstoppable
