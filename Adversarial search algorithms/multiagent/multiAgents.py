@@ -75,10 +75,16 @@ class ReflexAgent(Agent):
         newScaredTimes = [ghostState.scaredTimer for ghostState in newGhostStates]
 
         "*** YOUR CODE HERE ***"
+        for g in newGhostStates:
+            if g.scaredTimer > 0:
+                continue
+            if manhattanDistance(newPos, g.getPosition()) <= 1:
+                return -float('inf')
+
         newFoodList = newFood.asList()
         if not newFoodList:
             return successorGameState.getScore()
-        mini = min(manhattanDistance(newPos, p) for p in newFoodList)
+        mini = min(manhattanDistance(newPos, f) for f in newFoodList)
 
         return successorGameState.getScore() + 1 / mini
 
