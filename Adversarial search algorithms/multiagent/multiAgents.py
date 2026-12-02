@@ -189,6 +189,17 @@ class AlphaBetaAgent(MultiAgentSearchAgent):
         "*** YOUR CODE HERE ***"
         util.raiseNotDefined()
 
+    def alphabeta(self, state, agentIndex, depth, alpha, beta):
+        if state.isWin() or state.isLose() or depth >= self.depth:
+            return self.evaluationFunction(state)
+
+        nextAgent = (agentIndex + 1) % state.getNumAgents()
+        nextDepth = depth + 1 if nextAgent == 0 else depth
+
+        actions = state.getLegalActions(agentIndex)
+        if not actions:
+            return self.evaluationFunction(state)
+
 class ExpectimaxAgent(MultiAgentSearchAgent):
     """
       Your expectimax agent (question 4)
