@@ -289,11 +289,15 @@ def betterEvaluationFunction(currentGameState: GameState):
     ghostStates = currentGameState.getGhostStates()
     capsules = currentGameState.getCapsules()
 
-    foodList = food.asList()
-    if not foodList:
-        return currentGameState.getScore()
+    total = currentGameState.getScore()
 
-    return currentGameState.getScore() + 1 / min(manhattanDistance(pos, f) for f in foodList)
+    foodList = food.asList()
+    if foodList:
+        total += 1 / min(manhattanDistance(pos, f) for f in foodList)
+
+    total -= len(capsules) * 25
+
+    return total
 
 # Abbreviation
 better = betterEvaluationFunction
