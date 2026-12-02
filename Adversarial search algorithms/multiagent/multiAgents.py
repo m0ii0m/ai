@@ -149,6 +149,10 @@ class MinimaxAgent(MultiAgentSearchAgent):
         "*** YOUR CODE HERE ***"
         util.raiseNotDefined()
 
+    def minimax(self, state, agentIndex, depth):
+        if state.isWin() or state.isLose() or depth >= self.depth:
+            return self.evaluationFunction(state)
+
 class AlphaBetaAgent(MultiAgentSearchAgent):
     """
     Your minimax agent with alpha-beta pruning (question 3)
