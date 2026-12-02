@@ -208,6 +208,14 @@ class AlphaBetaAgent(MultiAgentSearchAgent):
                     return v
                 alpha = max(alpha, v)
             return v
+        else:
+            v = float('inf')
+            for a in actions:
+                v = min(v, self.alphabeta(state.generateSuccessor(agentIndex, a), nextAgent, nextDepth, alpha, beta))
+                if v < alpha:
+                    return v
+                beta = min(beta, v)
+            return v
 
 class ExpectimaxAgent(MultiAgentSearchAgent):
     """
