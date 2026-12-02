@@ -296,6 +296,15 @@ def betterEvaluationFunction(currentGameState: GameState):
 
     total -= len(capsules) * 25
 
+    for g in ghostStates:
+        dist = manhattanDistance(pos, g.getPosition())
+        if g.scaredTimer == 0:
+            if dist <= 1:
+                total -= 200
+        elif g.scaredTimer > dist:
+            total += 50 / max(dist, 1)
+
+
     return total
 
 # Abbreviation
