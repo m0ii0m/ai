@@ -249,15 +249,14 @@ class ExpectimaxAgent(MultiAgentSearchAgent):
         nextAgent = 1 % gameState.getNumAgents()
         nextDepth = 1 if nextAgent == 0 else 0
 
-        maxi = -float('inf')
-        action = None
-        for a in actions:
-            v = self.expectimax(gameState.generateSuccessor(0, a), nextAgent, nextDepth)
-            if v > maxi:
-                maxi = v
-                action = a
+        values = [self.expectimax(gameState.generateSuccessor(0, a), nextAgent, nextDepth) for a in actions]
+        v = max(values)
+        newActions = []
+        for i in range(len(values)):
+            if values[i] == v:
+                newActions.append(actions[i])
 
-        return action
+        return random.choice(newActions)
 
     def expectimax(self, state, agentIndex, depth):
         if state.isWin() or state.isLose() or depth >= self.depth:
