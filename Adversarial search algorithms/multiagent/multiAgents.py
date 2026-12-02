@@ -153,6 +153,9 @@ class MinimaxAgent(MultiAgentSearchAgent):
         if state.isWin() or state.isLose() or depth >= self.depth:
             return self.evaluationFunction(state)
 
+        nextAgent = (agentIndex + 1) % state.getNumAgents()
+        nextDepth = depth + 1 if nextAgent == 0 else depth
+
 class AlphaBetaAgent(MultiAgentSearchAgent):
     """
     Your minimax agent with alpha-beta pruning (question 3)
