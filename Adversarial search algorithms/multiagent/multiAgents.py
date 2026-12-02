@@ -84,9 +84,8 @@ class ReflexAgent(Agent):
         newFoodList = newFood.asList()
         if not newFoodList:
             return successorGameState.getScore()
-        mini = min(manhattanDistance(newPos, f) for f in newFoodList)
 
-        return successorGameState.getScore() + 1 / mini
+        return successorGameState.getScore() + 1 / min(manhattanDistance(newPos, f) for f in newFoodList)
 
 def scoreEvaluationFunction(currentGameState: GameState):
     """
@@ -147,7 +146,19 @@ class MinimaxAgent(MultiAgentSearchAgent):
         Returns whether or not the game state is a losing state
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        actions = gameState.getLegalActions(0)
+        nextAgent = 1 % gameState.getNumAgents()
+        nextDepth = 1 if nextAgent == 0 else 0
+
+        maxi = -float('inf')
+        action = None
+        for a in actions:
+            v = self.minimax(gameState.generateSuccessor(0, a), nextAgent, nextDepth)
+            if v > maxi:
+                maxi = v
+                action = a
+
+        return action
 
     def minimax(self, state, agentIndex, depth):
         if state.isWin() or state.isLose() or depth >= self.depth:
