@@ -200,6 +200,15 @@ class AlphaBetaAgent(MultiAgentSearchAgent):
         if not actions:
             return self.evaluationFunction(state)
 
+        if agentIndex == 0:
+            v = -float('inf')
+            for a in actions:
+                v = max(v, self.alphabeta(state.generateSuccessor(agentIndex, a), nextAgent, nextDepth, alpha, beta))
+                if v > beta:
+                    return v
+                alpha = max(alpha, v)
+            return v
+
 class ExpectimaxAgent(MultiAgentSearchAgent):
     """
       Your expectimax agent (question 4)
