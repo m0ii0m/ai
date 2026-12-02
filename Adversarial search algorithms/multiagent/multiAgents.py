@@ -245,7 +245,19 @@ class ExpectimaxAgent(MultiAgentSearchAgent):
         legal moves.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        actions = gameState.getLegalActions(0)
+        nextAgent = 1 % gameState.getNumAgents()
+        nextDepth = 1 if nextAgent == 0 else 0
+
+        maxi = -float('inf')
+        action = None
+        for a in actions:
+            v = self.expectimax(gameState.generateSuccessor(0, a), nextAgent, nextDepth)
+            if v > maxi:
+                maxi = v
+                action = a
+
+        return action
 
     def expectimax(self, state, agentIndex, depth):
         if state.isWin() or state.isLose() or depth >= self.depth:
