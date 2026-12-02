@@ -187,7 +187,22 @@ class AlphaBetaAgent(MultiAgentSearchAgent):
         Returns the minimax action using self.depth and self.evaluationFunction
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        actions = gameState.getLegalActions(0)
+        nextAgent = 1 % gameState.getNumAgents()
+        nextDepth = 1 if nextAgent == 0 else 0
+
+        maxi = -float('inf')
+        action = None
+        alpha = -float('inf')
+        beta = float('inf')
+        for a in actions:
+            v = self.alphabeta(gameState.generateSuccessor(0, a), nextAgent, nextDepth, alpha, beta)
+            if v > maxi:
+                maxi = v
+                action = a
+                alpha = max(alpha, v)
+
+        return action
 
     def alphabeta(self, state, agentIndex, depth, alpha, beta):
         if state.isWin() or state.isLose() or depth >= self.depth:
