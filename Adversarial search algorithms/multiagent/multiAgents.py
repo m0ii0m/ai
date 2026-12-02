@@ -156,6 +156,16 @@ class MinimaxAgent(MultiAgentSearchAgent):
         nextAgent = (agentIndex + 1) % state.getNumAgents()
         nextDepth = depth + 1 if nextAgent == 0 else depth
 
+        actions = state.getLegalActions(agentIndex)
+        if not actions:
+            return self.evaluationFunction(state)
+
+        if agentIndex == 0:
+            return max(self.minimax(state.generateSuccessor(agentIndex, a), nextAgent, nextDepth) for a in actions)
+        else:
+            return min(self.minimax(state.generateSuccessor(agentIndex, a), nextAgent, nextDepth) for a in actions)
+
+
 class AlphaBetaAgent(MultiAgentSearchAgent):
     """
     Your minimax agent with alpha-beta pruning (question 3)
